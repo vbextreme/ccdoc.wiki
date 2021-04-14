@@ -1,4 +1,4 @@
-# fconfig format
+# configure format
 technical specifications<br />
 
 lvalue  format ([a-zA-Z_][a-zA-Z_0-9]*)<br />
