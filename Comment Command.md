@@ -138,10 +138,14 @@ the format begin with @| and next usage can add with |<br />
 
 | _short_ _long_ _required_ _descript_<br />
 
-**short** is char for short format option
-**long** is long format option
-**required** 1,0 display yes/no on required arguments
-**descript** a description of command.
+**short** is char for short format option<br />
+
+**long** is long format option<br />
+
+**required** 1,0 display yes/no on required arguments<br />
+
+**descript** a description of command.<br />
+
 examples:
 
 ```C
