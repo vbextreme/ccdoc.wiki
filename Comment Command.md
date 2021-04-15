@@ -161,32 +161,132 @@ examples:
 
 
 ### Return
-@<
+The return command, @< , accept one quoted argument than descript return comment<br />
+
+examples:
+
+```C
+
+/*- examples
+* @< '0 success, -1 on error'
+*/
+int test(void);
+
+```
+
 
 
 ### Argument
-@>N
+The argument command, @> , descript function or macro argument.<br />
+
+Accept one number with no space refered to function argument and a description to argument quoted.<br />
+
+The first argument is 0, it's write undocumented if one argument is not descript<br />
+
+examples:
+
+```C
+
+/*- examples
+* @>0 'first arg'
+* @>1 'second arg'
+*/
+void foo(int bar, int cat);
+
+```
+
 
 
 ### Reference
-@*
+Reference command, @* , add link or expand string.<br />
+
+name of reference can be quoted, if have a space, or no.<br />
+
+examples:
+
+```C
+
+/*-file 'my files' reference examples*/
+/*-visual index*/
+/*-str 'hello' 'hello world'*/
+/*- foo descript in @*'my files'
+* @< @*hello
+*/
+char* foo(void);
+
+```
+
 
 
 ### Title
-@^
+Command title, @^ , add subtitle on current section.<br />
+
+accept numbers witout space indicating importance, 1 very important 1+N little important, the title name is quoted string.<br />
+
+examples:
+
+```C
+
+/*-file 'test'
+descript a file
+@^2 'subtitle'
+this is subsection
+*/
+
+```
+
 
 
 ### Code
-@{ @}
+Command code start with, @{ , and end with, @}, and mark comment as code.<br />
+
+in the code the comment is not touch and only escape available is Escape Comment descript in Escape section.<br />
+
+for now is not possible to write examples. code section cant escape command code, see main.c for code command examples
 
 
 ### Link
-@?
+command link, @? , creating manual link, accept quoted visible name and quoted link.<br />
+
+examples:
+
+```C
+
+/*-file 'test' create link @? 'localhost' 'http://127.0.0.1'*/
+
+```
+
 
 
 ### Text Attribute
-@b @i @s
+in descript can add text attribute, text attribute is a command with quoted string separated or no with space.<br />
+
+bold @b<br />
+
+italic @i<br />
+
+strike @s<br />
+
+examples:
+
+```C
+
+/*-file 'test' @b'bold' @i 'italic' @s'strike'*/
+
+```
+
 
 
 ### Escape
-@C @c \
+for writing some special characters need to escape this.<br />
+
+\ is used to escape<br />
+
+\n for writing new line<br />
+
+\@ for writing @<br />
+
+@C writing /*, only this and @c works in code command, in this mode not get error on compiler.<br />
+
+@c writing */<br />
+
